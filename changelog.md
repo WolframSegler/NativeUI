@@ -1,3 +1,6 @@
+Version 0.5.3
+- UIElement size altering methods now call UIElement.setSize instead of PositionAPI.setSize.
+
 Version 0.5.2
 - Fixed bug where if SortableTable had no rows, it would have no column headers either.
 - Created AbstractTable, which ListTable and GridTable both extend.
