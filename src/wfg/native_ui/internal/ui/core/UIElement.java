@@ -34,7 +34,7 @@ public class UIElement implements UIElementAPI {
 
     public UIElement(float width, float height) {
         this();
-        mPos.setSize(width, height);
+        setSize(width, height);
     }
 
     public UIElement() {}
@@ -55,28 +55,28 @@ public class UIElement implements UIElementAPI {
     public final void setPosition2(PositionAPI pos) {
         setPos(pos);
     }
-    public void setWidth(float w) { mPos.setSize(w, mPos.getHeight()); }
-    public void setHeight(float h) { mPos.setSize(mPos.getWidth(), h); }
+    public void setWidth(float w) { setSize(w, getHeight()); }
+    public void setHeight(float h) { setSize(getWidth(), h); }
     public PositionAPI setSize(float w, float h) {
         return mPos.setSize(w, h);
     }
 
     public void moveBy(float dx, float dy) {
-        final float currX = mPos.getX();
-        final float currY = mPos.getY();
+        final float currX = getX();
+        final float currY = getY();
 
         mPos.setXAlignOffset(0f);
         mPos.setYAlignOffset(0f);
 
-        final float oldOffsetX = currX - mPos.getX();
-        final float oldOffsetY = currY - mPos.getY();
+        final float oldOffsetX = currX - getX();
+        final float oldOffsetY = currY - getY();
 
         mPos.setXAlignOffset(oldOffsetX + dx);
         mPos.setYAlignOffset(oldOffsetY + dy);
     }
 
     public void resizeBy(float dw, float dh) {
-        mPos.setSize(mPos.getWidth() + dw, mPos.getHeight() + dh);
+        setSize(getWidth() + dw, getHeight() + dh);
     }
 
     public UIPanelAPI getParent() { return mParent; }

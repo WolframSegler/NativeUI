@@ -105,13 +105,9 @@ public class SortableTable extends ListTable<SortableTable.RowData, SortableTabl
 
     @Override
     public void buildUI() {
-        super.buildUI();
-        syncSelectionVisuals();
-    }
-
-    @Override
-    public void createUI(final List<RowData> items) {
         mLayout = new ColumnLayout(mColumns, getWidth(), headerGap, ColumnLayout.LayoutPolicy.STRETCH);
+
+        super.buildUI();
         
         for (int i = 0; i < mColumns.size(); i++) {
             if (!mLayout.isHeaderColumn(i)) continue;
@@ -120,7 +116,7 @@ public class SortableTable extends ListTable<SortableTable.RowData, SortableTabl
             add(panel).inTL(mLayout.xOfHeader(i), 0f);
         }
 
-        super.createUI(items);
+        syncSelectionVisuals();
     }
 
     public RowData getSelectedData() { return mSelectedData; }
