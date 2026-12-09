@@ -1,6 +1,7 @@
 package wfg.native_ui.ui;
 
 import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.campaign.CoreUIAPI;
 import com.fs.starfarer.api.campaign.InteractionDialogAPI;
 import com.fs.starfarer.api.ui.UIPanelAPI;
 import com.fs.starfarer.campaign.CampaignState;
@@ -35,7 +36,7 @@ public final class Attachments {
     }
 
     /** Works in campaign mode. */
-    public static final UIPanelAPI getCoreUI() {
+    public static final CoreUIAPI getCoreUI() {
         return Global.getSector().getCampaignUI().getCore2();
     }
 
