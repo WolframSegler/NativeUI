@@ -34,7 +34,7 @@ public class UIElement implements UIElementAPI {
 
     public UIElement(float width, float height) {
         this();
-        setSize(width, height);
+        mPos.setSize(width, height);
     }
 
     public UIElement() {}
