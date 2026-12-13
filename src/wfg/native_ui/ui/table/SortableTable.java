@@ -359,26 +359,24 @@ public class SortableTable extends ListTable<SortableTable.RowData, SortableTabl
                 final Color color = cell.textColor != null ? cell.textColor : mData.textColor;
 
                 final UIComponentAPI comp;
-                final float compW;
 
                 if (cell.value instanceof Number) {
                     LabelAPI l = settings.createLabel(String.valueOf(cell.value), Fonts.DEFAULT_SMALL);
-                    l.setColor(color); comp = (UIComponentAPI) l; compW = l.getPosition().getWidth();
+                    l.setColor(color); comp = (UIComponentAPI) l;
                 } else if (cell.value instanceof String txt) {
                     LabelAPI l = settings.createLabel(txt, Fonts.DEFAULT_SMALL);
-                    l.setColor(color); comp = (UIComponentAPI) l; compW = l.getPosition().getWidth();
+                    l.setColor(color); comp = (UIComponentAPI) l;
                 } else if (cell.value instanceof SpriteAPI sprite) {
                     comp = new SpriteElement(sprite.getWidth(), sprite.getHeight(), sprite, null, null);
-                    compW = comp.getPosition().getWidth();
                 } else if (cell.value instanceof LabelAPI l) {
-                    l.setColor(color); comp = (UIComponentAPI) l; compW = l.getPosition().getWidth();
+                    l.setColor(color); comp = (UIComponentAPI) l;
                 } else if (cell.value instanceof UIComponentAPI panel) {
-                    comp = panel; compW = panel.getPosition().getWidth();
+                    comp = panel;
                 } else {
                     throw new IllegalArgumentException("Unsupported cell type: " + cell.value.getClass());
                 }
 
-                add(comp).inLMid(calcXOffset(mLayout.xOf(i), mLayout.wOf(i), compW, cell.alignment));
+                add(comp).inLMid(calcXOffset(mLayout.xOf(i), mLayout.wOf(i), comp.getWidth(), cell.alignment));
             }
 
             if (mData.styler != null) mData.styler.run(this);
