@@ -9,36 +9,30 @@ public final class UIEventBus {
 
     private static final ArrayList<UILifecycleListener> sListeners = new ArrayList<>();
 
-    public static final void addListener(UILifecycleListener l) {
+    public static final void addListener(final UILifecycleListener l) {
         if (!sListeners.contains(l)) sListeners.add(l);
     }
 
-    public static final void removeListener(UILifecycleListener l) {
+    public static final void removeListener(final UILifecycleListener l) {
         sListeners.remove(l);
     }
 
-    public static final void fireAttached(UIComponentAPI panel) {
+    public static final void fireAttached(final UIComponentAPI panel) {
         final String id = extractId(panel);
-        for (UILifecycleListener l : sListeners) {
-            l.panelAttached(panel, id);
-        }
+        sListeners.forEach(l -> l.panelAttached(panel, id));
     }
 
-    public static final void fireDetached(UIComponentAPI panel) {
+    public static final void fireDetached(final UIComponentAPI panel) {
         final String id = extractId(panel);
-        for (UILifecycleListener l : sListeners) {
-            l.panelDetached(panel, id);
-        }
+        sListeners.forEach(l -> l.panelDetached(panel, id));
     }
 
-    public static final void fireRefreshed(UIComponentAPI panel) {
+    public static final void fireRefreshed(final UIComponentAPI panel) {
         final String id = extractId(panel);
-        for (UILifecycleListener l : sListeners) {
-            l.panelRefreshed(panel, id);
-        }
+        sListeners.forEach(l -> l.panelRefreshed(panel, id));
     }
 
-    private static final String extractId(UIComponentAPI panel) {
+    private static final String extractId(final UIComponentAPI panel) {
         if (panel instanceof IdentifiedPanel ip) {
             return ip.getPanelId();
         }

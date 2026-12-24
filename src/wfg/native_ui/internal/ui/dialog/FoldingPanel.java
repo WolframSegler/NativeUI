@@ -19,7 +19,6 @@ import wfg.native_ui.internal.ui.core.UIElement;
 import wfg.native_ui.internal.util.BorderRenderer;
 import wfg.native_ui.internal.util.NoiseRenderer;
 import wfg.native_ui.internal.util.PanelFillRenderer;
-import wfg.native_ui.ui.Attachments;
 
 public class FoldingPanel extends UIElement {
     private static final SpriteAPI SCANLINE_11 = settings.getSprite("ui", "scanline11");

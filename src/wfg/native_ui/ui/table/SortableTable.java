@@ -105,13 +105,9 @@ public class SortableTable extends ListTable<SortableTable.RowData, SortableTabl
 
     @Override
     public void buildUI() {
-        super.buildUI();
-        syncSelectionVisuals();
-    }
-
-    @Override
-    public void createUI(final List<RowData> items) {
         mLayout = new ColumnLayout(mColumns, getWidth(), headerGap, ColumnLayout.LayoutPolicy.STRETCH);
+
+        super.buildUI();
         
         for (int i = 0; i < mColumns.size(); i++) {
             if (!mLayout.isHeaderColumn(i)) continue;
@@ -120,14 +116,14 @@ public class SortableTable extends ListTable<SortableTable.RowData, SortableTabl
             add(panel).inTL(mLayout.xOfHeader(i), 0f);
         }
 
-        super.createUI(items);
+        syncSelectionVisuals();
     }
 
     public RowData getSelectedData() { return mSelectedData; }
     public List<ColumnData> getColumns() { return Collections.unmodifiableList(mColumns); }
     public List<RowData> getRows() { return Collections.unmodifiableList(mRowData); }
 
-    @Override protected List<RowData> getDataList() { return mRowData; }
+    @Override protected ArrayList<RowData> getDataList() { return mRowData; }
     @Override protected String getEmptyMessage() { return ""; }
     @Override protected float getScrollContainerMarginTop() { return mHeaderHeight + 1; }
     @Override protected float computeHighlightWidth()  { return computeContentWidth(); }
@@ -363,26 +359,24 @@ public class SortableTable extends ListTable<SortableTable.RowData, SortableTabl
                 final Color color = cell.textColor != null ? cell.textColor : mData.textColor;
 
                 final UIComponentAPI comp;
-                final float compW;
 
                 if (cell.value instanceof Number) {
-                    LabelAPI l = settings.createLabel(String.valueOf(cell.value), Fonts.DEFAULT_SMALL);
-                    l.setColor(color); comp = (UIComponentAPI) l; compW = l.getPosition().getWidth();
+                    final LabelAPI l = settings.createLabel(String.valueOf(cell.value), Fonts.DEFAULT_SMALL);
+                    l.setColor(color); comp = l;
                 } else if (cell.value instanceof String txt) {
-                    LabelAPI l = settings.createLabel(txt, Fonts.DEFAULT_SMALL);
-                    l.setColor(color); comp = (UIComponentAPI) l; compW = l.getPosition().getWidth();
+                    final LabelAPI l = settings.createLabel(txt, Fonts.DEFAULT_SMALL);
+                    l.setColor(color); comp = l;
                 } else if (cell.value instanceof SpriteAPI sprite) {
                     comp = new SpriteElement(sprite.getWidth(), sprite.getHeight(), sprite, null, null);
-                    compW = comp.getPosition().getWidth();
                 } else if (cell.value instanceof LabelAPI l) {
-                    l.setColor(color); comp = (UIComponentAPI) l; compW = l.getPosition().getWidth();
+                    l.setColor(color); comp = l;
                 } else if (cell.value instanceof UIComponentAPI panel) {
-                    comp = panel; compW = panel.getPosition().getWidth();
+                    comp = panel;
                 } else {
                     throw new IllegalArgumentException("Unsupported cell type: " + cell.value.getClass());
                 }
 
-                add(comp).inLMid(calcXOffset(mLayout.xOf(i), mLayout.wOf(i), compW, cell.alignment));
+                add(comp).inLMid(calcXOffset(mLayout.xOf(i), mLayout.wOf(i), comp.getWidth(), cell.alignment));
             }
 
             if (mData.styler != null) mData.styler.run(this);

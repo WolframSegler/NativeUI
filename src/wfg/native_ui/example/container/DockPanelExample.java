@@ -4,7 +4,6 @@ import static wfg.native_ui.util.Globals.settings;
 import static wfg.native_ui.util.UIConstants.*;
 
 import java.util.ArrayList;
-import java.util.List;
 import java.util.function.Consumer;
 
 import com.fs.starfarer.api.campaign.FactionSpecAPI;
@@ -50,7 +49,7 @@ public final class DockPanelExample extends DockPanel {
 
         final float width = AbstractTable.computeContentContainerW(mContentContainer.getWidth());
         final UIContainerAPI container = new UIContainer(width, 0f);
-        final List<FactionSpecAPI> factions = new ArrayList<>(settings.getAllFactionSpecs().stream().filter(f -> f.isShowInIntelTab()).toList());
+        final ArrayList<FactionSpecAPI> factions = new ArrayList<>(settings.getAllFactionSpecs().stream().filter(f -> f.isShowInIntelTab()).toList());
         factions.add(settings.getFactionSpec(Factions.PLAYER));
 
         float yCoord = 0f;

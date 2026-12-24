@@ -4,7 +4,6 @@ import static wfg.native_ui.util.Globals.settings;
 import static wfg.native_ui.util.UIConstants.*;
 
 import java.util.ArrayList;
-import java.util.List;
 
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.FactionAPI;
@@ -37,7 +36,7 @@ public final class ListTableExample extends ListTable<FactionAPI, ListTableExamp
     }
 
     @Override
-    protected List<FactionAPI> getDataList() {
+    protected ArrayList<FactionAPI> getDataList() {
         return new ArrayList<>(Global.getSector().getAllFactions());
     }
 

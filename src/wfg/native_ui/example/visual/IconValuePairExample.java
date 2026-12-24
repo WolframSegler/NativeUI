@@ -2,8 +2,7 @@ package wfg.native_ui.example.visual;
 
 import static wfg.native_ui.util.UIConstants.*;
 
-import java.util.Collections;
-import java.util.List;
+import java.util.ArrayList;
 
 import wfg.native_ui.internal.ui.core.UIContainer;
 import wfg.native_ui.ui.core.UIBuildableAPI;
@@ -30,7 +29,7 @@ public final class IconValuePairExample extends UIContainer implements UIBuildab
         final int entryH = 32;
 
         // some data
-        final List<Object> orders = Collections.emptyList();
+        final ArrayList<Object> orders = new ArrayList<>();
         final int estimatedTime = 400;
         final int prodLines = 5;
 

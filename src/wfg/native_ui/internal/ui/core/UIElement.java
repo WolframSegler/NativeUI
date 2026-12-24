@@ -48,35 +48,30 @@ public class UIElement implements UIElementAPI {
     public float getWidth() { return mPos.getWidth(); }
     public float getHeight() { return mPos.getHeight(); }
 
-    public void setPos(PositionAPI pos) {
-        if (mSelfInParent != this) throw new UnsupportedOperationException("Cannot setPos on a wrapped element");
-        mPos = pos;
-    }
-    public final void setPosition2(PositionAPI pos) {
-        setPos(pos);
-    }
-    public void setWidth(float w) { mPos.setSize(w, mPos.getHeight()); }
-    public void setHeight(float h) { mPos.setSize(mPos.getWidth(), h); }
+    public void setPos(PositionAPI pos) { mPos = pos; }
+    public final void setPosition2(PositionAPI pos) { setPos(pos); }
+    public void setWidth(float w) { setSize(w, getHeight()); }
+    public void setHeight(float h) { setSize(getWidth(), h); }
     public PositionAPI setSize(float w, float h) {
         return mPos.setSize(w, h);
     }
 
     public void moveBy(float dx, float dy) {
-        final float currX = mPos.getX();
-        final float currY = mPos.getY();
+        final float currX = getX();
+        final float currY = getY();
 
         mPos.setXAlignOffset(0f);
         mPos.setYAlignOffset(0f);
 
-        final float oldOffsetX = currX - mPos.getX();
-        final float oldOffsetY = currY - mPos.getY();
+        final float oldOffsetX = currX - getX();
+        final float oldOffsetY = currY - getY();
 
         mPos.setXAlignOffset(oldOffsetX + dx);
         mPos.setYAlignOffset(oldOffsetY + dy);
     }
 
     public void resizeBy(float dw, float dh) {
-        mPos.setSize(mPos.getWidth() + dw, mPos.getHeight() + dh);
+        setSize(getWidth() + dw, getHeight() + dh);
     }
 
     public UIPanelAPI getParent() { return mParent; }
@@ -151,7 +146,7 @@ public class UIElement implements UIElementAPI {
 
         if (MethodFields.uiInternalCompInterface.isInstance(parent)) {
             mPos.inBL(0f, 0f);
-            mSelfInParent = parent.wrapAndAdd(this, new FaderUtil(1f, 0.05f, 0.25f));
+            mSelfInParent = parent.wrapAndAdd(this, mFader);
             return mPos;
         }
 
@@ -172,7 +167,7 @@ public class UIElement implements UIElementAPI {
      */
     public final UIComponentAPI wrapDetached() {
         if (mSelfInParent != this) throw new IllegalStateException("UIElement already wrapped; detach first");
-        mSelfInParent = new UIComponentAPIWrapper(this, new FaderUtil(1f, 0.05f, 0.25f));
+        mSelfInParent = new UIComponentAPIWrapper(this, mFader);
         return mSelfInParent;
     }
 }

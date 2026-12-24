@@ -1,12 +1,14 @@
 package wfg.native_ui.ui;
 
 import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.campaign.CoreUIAPI;
 import com.fs.starfarer.api.campaign.InteractionDialogAPI;
 import com.fs.starfarer.api.ui.UIPanelAPI;
 import com.fs.starfarer.campaign.CampaignState;
 import com.fs.starfarer.combat.CombatState;
 import com.fs.starfarer.title.TitleScreenState;
 import com.fs.state.AppDriver;
+import com.fs.state.AppState;
 
 import rolflectionlib.util.RolfLectionUtil;
 
@@ -24,16 +26,9 @@ public final class Attachments {
     private static final Object getCampaignCoreMethod = RolfLectionUtil.getMethod(
         "getCore", CampaignState.class
     );
-    private static final Object getEncounterDialogMethod = RolfLectionUtil.getMethod(
-        "getEncounterDialog", CampaignState.class
-    );
     private static final Class<?> coreUIclass = RolfLectionUtil.getReturnType(getCampaignCoreMethod);
-    private static final Class<?> encounterDialogClass = RolfLectionUtil.getReturnType(getEncounterDialogMethod);
     private static final Object getCoreUIcurrentTabMethod = RolfLectionUtil.getMethod(
         "getCurrentTab", coreUIclass
-    );
-    private static final Object getEncounterDialogCoreUIMethod = RolfLectionUtil.getMethod(
-        "getCoreUI", encounterDialogClass
     );
 
     /** Must be interacting with an entity. */
@@ -41,58 +36,18 @@ public final class Attachments {
         return Global.getSector().getCampaignUI().getCurrentInteractionDialog();
     }
 
-    /**
-     * Returns the core UI panel of the current interaction.
-     * Must be interacting with an entity.
-     */
-    public static final UIPanelAPI getInteractionCoreUI() {
-        final UIPanelAPI encounter = (UIPanelAPI) RolfLectionUtil.invokeMethodDirectly(
-            getEncounterDialogMethod, getCampaignState());
-        if (encounter == null) return null;
-
-        return (UIPanelAPI) RolfLectionUtil.invokeMethodDirectly(
-            getEncounterDialogCoreUIMethod, encounter);
-    }
-
-    /**
-     * Must be in campaign mode. Retrieves campaign core UI
-     */
-    public static final UIPanelAPI getCampaignCoreUI() {
-        return (UIPanelAPI) RolfLectionUtil.invokeMethodDirectly(
-            getCampaignCoreMethod, getCampaignState());
-    }
-
     /** Works in campaign mode. */
-    public static final UIPanelAPI getCoreUI() {
-        final UIPanelAPI interaction = getInteractionCoreUI();
-        return interaction == null ? getCampaignCoreUI() : interaction;
-    }
-
-    /**
-     * Returns the panel for the current tab (FLEET, CHARACTER, COMMAND etc.) within an interaction.
-     * Must be interacting with an entity.
-     */
-    public static final UIPanelAPI getInteractionCurrentTab() {
-        final UIPanelAPI coreUI = getInteractionCoreUI();
-        if (coreUI == null) return null;
-        return (UIPanelAPI) RolfLectionUtil.invokeMethodDirectly(getCoreUIcurrentTabMethod, coreUI);
+    public static final CoreUIAPI getCoreUI() {
+        return Global.getSector().getCampaignUI().getCore2();
     }
 
     /**
      * Returns the panel for the current tab (FLEET, CHARACTER, COMMAND etc.) in the campaign screen.
      * Must be in campaign mode.
      */
-    public static final UIPanelAPI getCampaignCurrentTab() {
-        final UIPanelAPI core = getCampaignCoreUI();
-
-        return (UIPanelAPI) RolfLectionUtil.invokeMethodDirectly(
-            getCoreUIcurrentTabMethod, core);
-    }
-
-    /** Works in-general */
     public static final UIPanelAPI getCurrentTab() {
-        final UIPanelAPI interaction = getInteractionCurrentTab();
-        return interaction == null ? getCampaignCurrentTab() : interaction;
+        return (UIPanelAPI) RolfLectionUtil.invokeMethodDirectly(
+            getCoreUIcurrentTabMethod, getCoreUI());
     }
 
     /** Must be in combat mode. */
@@ -102,24 +57,9 @@ public final class Attachments {
     }
 
 
-    /**
-     * @return The instance of CampaignState if the currentState is Campaign state. Fails otherwise.
-     */
-    public static final CampaignState getCampaignState() {
-        return ((CampaignState)AppDriver.getInstance().getCurrentState());
-    }
+    public static final CampaignState getCampaignState() {return ((CampaignState)getAppState()); }
+    public static final CombatState getCombatState() { return ((CombatState)getAppState()); }
+    public static final TitleScreenState getTitleState() { return ((TitleScreenState)getAppState()); }
 
-    /**
-     * @return The instance of CombatState if the current state is CombatState. Fails otherwise.
-     */
-    public static final CombatState getCombatState() {
-        return ((CombatState)AppDriver.getInstance().getCurrentState());
-    }
-
-    /**
-     * @return The instance of TitleScreenState if the current state is TitleState. Fails otherwise.
-     */
-    public static final TitleScreenState getTitleState() {
-        return ((TitleScreenState)AppDriver.getInstance().getCurrentState());
-    }
+    private static final AppState getAppState() { return AppDriver.getInstance().getCurrentState(); }
 }

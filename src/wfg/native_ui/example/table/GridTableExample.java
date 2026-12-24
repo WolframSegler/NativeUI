@@ -2,7 +2,7 @@ package wfg.native_ui.example.table;
 
 import static wfg.native_ui.util.UIConstants.*;
 
-import java.util.Collections;
+import java.util.ArrayList;
 import java.util.List;
 
 import com.fs.starfarer.api.Global;
@@ -81,13 +81,13 @@ public final class GridTableExample extends GridTable<PlannedOrder, UIClickableE
     }
 
     // source of data
-    private final List<PlannedOrder> getOrders() {
-        return Collections.emptyList();
+    private final ArrayList<PlannedOrder> getOrders() {
+        return new ArrayList<>(0);
     }
 
     // source of data
-    private final List<PlannedOrder> getOrdersCopy() {
-        return Collections.emptyList();
+    private final ArrayList<PlannedOrder> getOrdersCopy() {
+        return new ArrayList<>(0);
     }
 
     private final void swapOrders(int index1, int index2) {

@@ -24,7 +24,6 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.ConcurrentModificationException;
 import java.util.Iterator;
-import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Objects;
@@ -1051,7 +1050,7 @@ public final class ArrayMap<K, V> implements Map<K, V>, Serializable {
      */
     @SuppressWarnings("unchecked")
     public Set<Map.Entry<K, V>> entrySetCopy() {
-        final List<Map.Entry<K, V>> snapshot = new ArrayList<>(mSize);
+        final ArrayList<Map.Entry<K, V>> snapshot = new ArrayList<>(mSize);
         for (int i = 0; i < mSize; i++) {
             final K key = (K) mArray[i << 1];
             final V value = (V) mArray[(i << 1) + 1];
@@ -1213,8 +1212,8 @@ public final class ArrayMap<K, V> implements Map<K, V>, Serializable {
     private static class SerializationProxy<K, V> implements Serializable {
         private static final long serialVersionUID = 1L;
         private final boolean mIdentityHashCode;
-        private final List<K> keys;
-        private final List<V> values;
+        private final ArrayList<K> keys;
+        private final ArrayList<V> values;
 
         @SuppressWarnings("unchecked")
         SerializationProxy(final ArrayMap<K, V> map) {

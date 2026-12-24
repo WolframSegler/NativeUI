@@ -5,7 +5,6 @@ import static wfg.native_ui.util.UIConstants.pad;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 
 import com.fs.starfarer.api.ui.ButtonAPI.UICheckboxSize;
@@ -43,8 +42,8 @@ import wfg.native_ui.ui.widget.RadioPanel.LayoutMode;
  * <p><strong>Example: </strong> {@link MultiSelectExample}</p>
  */
 public class MultiSelect extends UIContainer implements UIBuildableAPI {
-    private final List<String> mOptions = new ArrayList<>();
-    private final List<Button> mButtons = new ArrayList<>();
+    private final ArrayList<String> mOptions = new ArrayList<>(4);
+    private final ArrayList<Button> mButtons = new ArrayList<>(4);
     private final Set<Integer> mSelectedIndexes = new HashSet<>();
     private final LayoutMode mMode;
 
@@ -92,7 +91,7 @@ public class MultiSelect extends UIContainer implements UIBuildableAPI {
         else select(index);
     }
 
-    public final List<Button> getButtons() {
+    public final ArrayList<Button> getButtons() {
         return mButtons;
     }
 
@@ -100,8 +99,8 @@ public class MultiSelect extends UIContainer implements UIBuildableAPI {
         return Collections.unmodifiableSet(mSelectedIndexes);
     }
 
-    public final List<String> getSelectedStrings() {
-        final List<String> selected = new ArrayList<>(mSelectedIndexes.size());
+    public final ArrayList<String> getSelectedStrings() {
+        final ArrayList<String> selected = new ArrayList<>(mSelectedIndexes.size());
         for (Integer index : mSelectedIndexes) selected.add(mOptions.get(index));
         return selected;
     }

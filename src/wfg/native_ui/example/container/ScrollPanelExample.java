@@ -4,7 +4,6 @@ import static wfg.native_ui.util.Globals.settings;
 import static wfg.native_ui.util.UIConstants.*;
 
 import java.util.ArrayList;
-import java.util.List;
 
 import com.fs.starfarer.api.ui.Alignment;
 import com.fs.starfarer.api.ui.Fonts;
@@ -35,15 +34,15 @@ public final class ScrollPanelExample extends UIContainer implements UIBuildable
         scrollPanel.scrollType = ScrollType.HORIZONTAL;
         add(scrollPanel).inBL(0f, 0f);
 
-        final List<DataClass> data = getData();
+        final ArrayList<DataClass> data = getData();
         for (int i = 0; i < data.size(); i++) {
             scrollPanel.add(new WidgetClass(100f, 200f, data.get(i)))
                 .inLMid(pad + i*(100f + pad));
         }
     }
 
-    private final List<DataClass> getData() {
-        final List<DataClass> list = new ArrayList<>();
+    private final ArrayList<DataClass> getData() {
+        final ArrayList<DataClass> list = new ArrayList<>();
         for (int i = 0; i < 30; i++) {
             final int val = i + 1;
             list.add(new DataClass(7 * val, 13 * val, "SomeData_" + Integer.toString(val)));

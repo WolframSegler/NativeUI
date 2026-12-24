@@ -889,7 +889,7 @@ public class Slider extends UIContainer implements HasInputSnapshot {
         label.setColor(labelColor);
         label.setHighlightColor(labelValueColor);
         if (labelWidth != 0f && mLineUpTextOnCenter) {
-            final float offset = (label.getPosition().getWidth() / 2f) - labelWidth + mLineUpTextOnCenterWidth;
+            final float offset = (label.getWidth() / 2f) - labelWidth + mLineUpTextOnCenterWidth;
             label.getPosition().setXAlignOffset(offset);
         }
 

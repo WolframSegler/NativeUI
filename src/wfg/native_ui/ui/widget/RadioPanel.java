@@ -3,7 +3,6 @@ package wfg.native_ui.ui.widget;
 import static wfg.native_ui.util.UIConstants.pad;
 
 import java.util.ArrayList;
-import java.util.List;
 
 import com.fs.starfarer.api.ui.Fonts;
 import com.fs.starfarer.api.ui.ButtonAPI.UICheckboxSize;
@@ -42,8 +41,8 @@ public class RadioPanel extends UIContainer implements UIBuildableAPI {
         HORIZONTAL, VERTICAL
     }
 
-    private final List<String> mOptions = new ArrayList<>();
-    private final List<Button> mButtons = new ArrayList<>();
+    private final ArrayList<String> mOptions = new ArrayList<>();
+    private final ArrayList<Button> mButtons = new ArrayList<>();
     private final LayoutMode mMode;
     private int mSelectedIndex = 0;
 
@@ -79,7 +78,7 @@ public class RadioPanel extends UIContainer implements UIBuildableAPI {
         return mSelectedIndex;
     }
 
-    public final List<Button> getButtons() {
+    public final ArrayList<Button> getButtons() {
         return mButtons;
     }
 

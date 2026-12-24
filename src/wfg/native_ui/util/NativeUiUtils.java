@@ -167,7 +167,7 @@ public final class NativeUiUtils {
         int widthCompensation = 0;
 
         if (panel instanceof TooltipMakerAPI tp) {
-            widthCompensation = (int) ((tp.getPosition().getWidth() - tp.getWidthSoFar()) / 2f);
+            widthCompensation = (int) ((tp.getWidth() - tp.getWidthSoFar()) / 2f);
         }
 
         int heightCompensation = 0;
