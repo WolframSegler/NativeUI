@@ -13,8 +13,8 @@ import wfg.native_ui.ui.core.UIEntityAPI;
  */
 public class UISystemContainer {
     private final BaseSystem[] nativeSystems = new BaseSystem[NativeSystems.values().length];
-    private final List<BaseSystem> customSystems = new ArrayList<>(2);
-    private List<BaseSystem> cached = null;
+    private final ArrayList<BaseSystem> customSystems = new ArrayList<>(2);
+    private ArrayList<BaseSystem> cached = null;
 
     public final void set(NativeSystems type, BaseSystem system, UIEntityAPI element) {
         nativeSystems[type.ordinal()] = system;
@@ -64,7 +64,7 @@ public class UISystemContainer {
 
     public final void invalidateCache() { cached = null; }
     public final List<BaseSystem> getCustomSystems() { return Collections.unmodifiableList(customSystems); }
-    public final List<BaseSystem> getAll() {
+    public final ArrayList<BaseSystem> getAll() {
         if (cached == null) {
             cached = new ArrayList<>();
             for (BaseSystem sys : nativeSystems) if (sys != null) cached.add(sys);

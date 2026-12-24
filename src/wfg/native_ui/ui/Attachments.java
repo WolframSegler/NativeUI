@@ -8,6 +8,7 @@ import com.fs.starfarer.campaign.CampaignState;
 import com.fs.starfarer.combat.CombatState;
 import com.fs.starfarer.title.TitleScreenState;
 import com.fs.state.AppDriver;
+import com.fs.state.AppState;
 
 import rolflectionlib.util.RolfLectionUtil;
 
@@ -56,24 +57,9 @@ public final class Attachments {
     }
 
 
-    /**
-     * @return The instance of CampaignState if the currentState is Campaign state. Fails otherwise.
-     */
-    public static final CampaignState getCampaignState() {
-        return ((CampaignState)AppDriver.getInstance().getCurrentState());
-    }
+    public static final CampaignState getCampaignState() {return ((CampaignState)getAppState()); }
+    public static final CombatState getCombatState() { return ((CombatState)getAppState()); }
+    public static final TitleScreenState getTitleState() { return ((TitleScreenState)getAppState()); }
 
-    /**
-     * @return The instance of CombatState if the current state is CombatState. Fails otherwise.
-     */
-    public static final CombatState getCombatState() {
-        return ((CombatState)AppDriver.getInstance().getCurrentState());
-    }
-
-    /**
-     * @return The instance of TitleScreenState if the current state is TitleState. Fails otherwise.
-     */
-    public static final TitleScreenState getTitleState() {
-        return ((TitleScreenState)AppDriver.getInstance().getCurrentState());
-    }
+    private static final AppState getAppState() { return AppDriver.getInstance().getCurrentState(); }
 }

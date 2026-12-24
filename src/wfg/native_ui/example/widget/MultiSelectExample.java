@@ -12,7 +12,6 @@ import java.util.List;
 import com.fs.starfarer.api.combat.WeaponAPI.WeaponSize;
 import com.fs.starfarer.api.ui.Fonts;
 import com.fs.starfarer.api.ui.LabelAPI;
-import com.fs.starfarer.api.ui.UIComponentAPI;
 
 import wfg.native_ui.internal.ui.core.UIContainer;
 import wfg.native_ui.ui.core.UIBuildableAPI;
@@ -63,6 +62,6 @@ public final class MultiSelectExample extends UIContainer implements UIBuildable
             btn.setHighlightBrightness(0f);
             btn.bgColor = Color.BLACK;
         }
-        add(weaponSizeButtons).rightOfMid((UIComponentAPI) weaponLbl, hpad);
+        add(weaponSizeButtons).rightOfMid(weaponLbl, hpad);
     }
 }

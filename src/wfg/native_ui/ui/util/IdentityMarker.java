@@ -12,7 +12,7 @@ import wfg.native_ui.ui.MethodFields;
  * Gets injected to vanilla UI hierarchies. Its presence indicates that the UI has yet to be refreshed.
  * Used to prevent constant UI-replacement.
  */
-public class IdentityMarker extends BaseCustomUIPanelPlugin {
+public final class IdentityMarker extends BaseCustomUIPanelPlugin {
     private IdentityMarker() {};
 
     private static final UIComponentAPI mMarker = Global.getSettings().createCustom(0f, 0f, new IdentityMarker());

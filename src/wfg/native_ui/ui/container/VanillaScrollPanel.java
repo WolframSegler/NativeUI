@@ -406,7 +406,7 @@ public class VanillaScrollPanel extends UIContainer {
         someFader2.fadeOut();
         processScrollInputOnly(events, false);
         if (!someBool1) {
-            final List<InputEventAPI> remainingEvents = new ArrayList<>();
+            final ArrayList<InputEventAPI> remainingEvents = new ArrayList<>();
             for (InputEventAPI event : events) {
                 if (event.isConsumed() || event.isMouseEvent() && !event.isMouseMoveEvent() && !mPos.containsEvent(event)) continue;
                 remainingEvents.add(event);

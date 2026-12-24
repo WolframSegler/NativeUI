@@ -27,7 +27,7 @@ public final class ComponentFactory {
     public static final int SCROLL_PANEL_WIDTH_PAD = 5;
 
     /**
-     * Use {@link CheckboxButton} if you want the checkbox sprite.
+     * Use {@link CheckboxButton} for the checkbox sprite.
      */
     public static final Button createCheckboxWithText(
         int btnSize, String text, String font, CallbackRunnable<Button> onClick,
@@ -139,15 +139,15 @@ public final class ComponentFactory {
         final float captionH = captionLbl.getHeight();
         final float valueH = valueLbl.getHeight();
 
-        panel.addComponent((UIComponentAPI) captionLbl).inTL(0f, 0f).setSize(maxW, captionH);
-        panel.addComponent((UIComponentAPI) valueLbl).inTL(0f, captionH + pad).setSize(maxW, valueH);
+        panel.addComponent(captionLbl).inTL(0f, 0f).setSize(maxW, captionH);
+        panel.addComponent(valueLbl).belowLeft(captionLbl, pad).setSize(maxW, valueH);
 
         panel.getPosition().setSize(maxW, captionH + pad + valueH);
     }
 
     public static final StandardTooltipV2Expandable createTooltip(float width, boolean withScroller) {
         final StandardTooltipV2Expandable tp = new StandardTooltipV2Expandable(
-            width - 10f - (withScroller ? 5f : 0f), false
+            width - 10f - (withScroller ? SCROLL_PANEL_WIDTH_PAD : 0f), false
         ) {
             @Override
             public void createImpl(boolean bl) {}

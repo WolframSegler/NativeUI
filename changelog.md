@@ -1,5 +1,11 @@
 Version 0.5.3
 - UIElement size altering methods now call UIElement.setSize instead of PositionAPI.setSize.
+- Simplified Attachments to remove redundant methods.
+- Attachments.getCoreUI now returns CoreUIAPI instead of UIPanelAPI.
+- Removed redundant methods from MethodFields.
+- Cleaned up ComponentFactory.
+- Reduced reliance on getSelfInParent, wrapAndAdd now takes mFader as the its FaderUtil parameter inside UIElement.
+- Replaced List with ArrayList wherever possible.
 
 Version 0.5.2
 - Fixed bug where if SortableTable had no rows, it would have no column headers either.

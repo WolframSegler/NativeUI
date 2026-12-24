@@ -75,15 +75,15 @@ public class UIContainer extends UIEntity implements UIContainerAPI {
         }
     }
 
-    public List<UIComponentAPI> getChildren() {
+    public ArrayList<UIComponentAPI> getChildren() {
         return mChildren;
     }
 
-    public List<UIComponentAPI> getChildrenCopy() {
+    public ArrayList<UIComponentAPI> getChildrenCopy() {
         return new ArrayList<>(mChildren);
     }
 
-    public final List<UIComponentAPI> getChildrenCopy2() {
+    public final ArrayList<UIComponentAPI> getChildrenCopy2() {
         return getChildrenCopy();
     }
 

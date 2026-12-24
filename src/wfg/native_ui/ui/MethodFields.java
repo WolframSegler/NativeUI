@@ -2,9 +2,7 @@ package wfg.native_ui.ui;
 
 import static wfg.native_ui.util.Globals.settings;
 
-import com.fs.graphics.util.Fader;
 import com.fs.starfarer.api.ui.PositionAPI;
-import com.fs.starfarer.api.ui.UIComponentAPI;
 import com.fs.starfarer.api.ui.UIPanelAPI;
 
 import rolflectionlib.util.RolfLectionUtil;
@@ -14,24 +12,10 @@ import rolflectionlib.util.RolfLectionUtil;
  */
 public final class MethodFields {
     private MethodFields() {};
-    private static final Object getFaderMethod;
     public static final Class<?> uiInternalCompInterface = findInternalComponentInterface(
         settings.getScreenPanel().getClass().getSuperclass()
     );
-    private static final Object uiCompPosField;
-
-    static {
-        final UIPanelAPI panelIns = settings.createCustom(0f, 0f, null);
-        final Class<?> panelClazz = panelIns.getClass();
-
-        uiCompPosField = findPosField(panelClazz);
-
-        getFaderMethod = RolfLectionUtil.getMethod("getFader", uiInternalCompInterface);
-    }
-
-    public static final Fader getPanelFader(UIComponentAPI panel) {
-        return (Fader) RolfLectionUtil.invokeMethodDirectly(getFaderMethod, panel);
-    }
+    private static final Object uiCompPosField = findPosField(settings.createCustom(0f, 0f, null).getClass());
 
     public static final void setPos(UIPanelAPI panel, PositionAPI pos) {
         RolfLectionUtil.setPrivateVariable(uiCompPosField, panel, pos);

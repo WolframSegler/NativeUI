@@ -123,7 +123,7 @@ public class SortableTable extends ListTable<SortableTable.RowData, SortableTabl
     public List<ColumnData> getColumns() { return Collections.unmodifiableList(mColumns); }
     public List<RowData> getRows() { return Collections.unmodifiableList(mRowData); }
 
-    @Override protected List<RowData> getDataList() { return mRowData; }
+    @Override protected ArrayList<RowData> getDataList() { return mRowData; }
     @Override protected String getEmptyMessage() { return ""; }
     @Override protected float getScrollContainerMarginTop() { return mHeaderHeight + 1; }
     @Override protected float computeHighlightWidth()  { return computeContentWidth(); }
@@ -361,15 +361,15 @@ public class SortableTable extends ListTable<SortableTable.RowData, SortableTabl
                 final UIComponentAPI comp;
 
                 if (cell.value instanceof Number) {
-                    LabelAPI l = settings.createLabel(String.valueOf(cell.value), Fonts.DEFAULT_SMALL);
-                    l.setColor(color); comp = (UIComponentAPI) l;
+                    final LabelAPI l = settings.createLabel(String.valueOf(cell.value), Fonts.DEFAULT_SMALL);
+                    l.setColor(color); comp = l;
                 } else if (cell.value instanceof String txt) {
-                    LabelAPI l = settings.createLabel(txt, Fonts.DEFAULT_SMALL);
-                    l.setColor(color); comp = (UIComponentAPI) l;
+                    final LabelAPI l = settings.createLabel(txt, Fonts.DEFAULT_SMALL);
+                    l.setColor(color); comp = l;
                 } else if (cell.value instanceof SpriteAPI sprite) {
                     comp = new SpriteElement(sprite.getWidth(), sprite.getHeight(), sprite, null, null);
                 } else if (cell.value instanceof LabelAPI l) {
-                    l.setColor(color); comp = (UIComponentAPI) l;
+                    l.setColor(color); comp = l;
                 } else if (cell.value instanceof UIComponentAPI panel) {
                     comp = panel;
                 } else {
